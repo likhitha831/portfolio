@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f0f4f8;
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: #4a90e2;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: #357ABD;
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #4a90e2;
+      box-shadow: 0 2px 6px rgba(53, 122, 189, 0.4);
+      z-index: 999;
+    }
+
+    nav .nav-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    nav a {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background-color: #357ABD;
+      color: #eaf4ff;
+      text-decoration: none;
+    }
+
+    /* Main container margin to account for fixed nav */
+    .container {
+      max-width: 900px;
+      margin: 90px auto 40px;
+      padding: 0 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 50px;
+      color: #264d73;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      color: #264d73;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    h3 {
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #1e3c72;
+    }
+
+    p {
+      font-size: 1.15rem;
+      color: #444;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    /* Section Templates */
+    section {
+      border-radius: 15px;
+      padding: 40px 40px 50px;
+      margin-bottom: 40px;
+      box-shadow: 0 8px 25px rgba(38, 77, 115, 0.12);
+      user-select: text;
+      transition: box-shadow 0.3s ease;
+    }
+    section:hover {
+      box-shadow: 0 12px 40px rgba(38, 77, 115, 0.25);
+    }
+
+    /* Different backgrounds for each section */
+    #about {
+      background: #d0e6ff; /* Soft pastel blue */
+    }
+
+    #skills-internships {
+      background: #dfd8ff; 
+    }
+
+    #projects {
+      background: #f7ffd8; 
+    }
+
+    #contact {
+      background: #fff3d8;
+    }
+
+    #skills-internships ul.skills-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 25px;
+      margin-bottom: 30px;
+    }
+
+    #skills-internships ul.skills-list li {
+      background: #264d73;
+      color: #eaf4ff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px rgba(38, 77, 115, 0.15);
+      user-select: text;
+    }
+
+    #skills-internships #internships ul {
+      list-style-type: disc;
+      padding-left: 20px;
+      color: #444;
+      font-size: 1.1rem;
+    }
+
+    /* Projects Styles */
+    #projects .project {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px 25px;
+      box-shadow: 0 4px 15px rgba(38, 77, 115, 0.08);
+      margin-bottom: 30px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    #projects .project:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(38, 77, 115, 0.18);
+    }
+
+    #projects .project h3 {
+      color: #264d73;
+      margin-bottom: 10px;
+    }
+
+    #projects .project p {
+      margin-bottom: 8px;
+      color: #333;
+      font-size: 1.05rem;
+    }
+
+    /* Contact styles */
+    #contact p {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    #contact a {
+      font-weight: 600;
+      color: #4a90e2;
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      nav .nav-container {
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      #skills-internships ul.skills-list {
+        justify-content: center;
+      }
+
+      .container {
+        margin: 100px 15px 40px;
+        padding: 0 15px;
+      }
+
+      section {
+        padding: 30px 25px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills-internships" class="nav-link">Skills & Internships</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <h1>Narayanam Likhitha</h1>
+
+    <section id="about" tabindex="0">
+      <h2>About Me</h2>
+      <p>
+        I am a final year B.Tech student specializing in Computer Science and Information Technology (CSIT). Passionate about software development, problem-solving, and applying theoretical knowledge to real-world projects. Seeking opportunities to learn, grow, and contribute in tech.
+      </p>
+    </section>
+
+    <section id="skills-internships" tabindex="0">
+      <h2>Skills</h2>
+      <h3>Technical Skills</h3>
+      <ul class="skills-list">
+        <li>C</li>
+        <li>Java</li>
+        <li>Python</li>
+        <li>Fundamentals of C++</li>
+        <li>HTML/CSS/JS</li>
+        <li>React</li>
+        <li>SQL</li>
+      </ul>
+
+      <div id="internships">
+        <h3>Internships</h3>
+        <ul>
+          <li>Zscaler Zero Trust Cloud Security Virtual Internship(Apr - Jun 2025)</li>
+          <li>Google Android Virtual Internship(Jul - Sep 2025)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" tabindex="0">
+      <h2>Projects</h2>
+
+      <div class="project" tabindex="0">
+        <h3>Project 1: Gold Website</h3>
+        <p>
+          Developed a gold responsive gold website where people can order jewellery and take schemes.
+        </p>
+        <p><strong>Technologies:</strong> HTML,CSS,JS,PHP</p>
+      </div>
+
+      <div class="project" tabindex="0">
+        <h3>Project 2: PORTFOLIO</h3>
+        <p>
+          Create a portfolio which showcases my skills,internships.
+        </p>
+        <p><strong>Technologies:</strong> HTML, CSS</p>
+      </div>
+    </section>
+
+    <section id="contact" tabindex="0">
+      <h2>Contact</h2>
+      <p>Email: likhithanarayanam2004@gmail.com</p>
+      <p>Phone: 9395364725</p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/narayanam-likhitha-330097382" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/narayanam-likhitha-330097382</a></p>
+    </section>
+
+  </div>
+
+  <script>
+    // Highlight nav links on scroll
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('nav a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 110;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').substring(1) === current) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
